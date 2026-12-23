@@ -29,6 +29,8 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
+          # 默认会装已下架的 `tools` 包导致失败，只装 platform-tools；其余包在下一步 sdkmanager 指定
+          packages: platform-tools
           accept-android-sdk-licenses: true
 
       - name: Install SDK packages
