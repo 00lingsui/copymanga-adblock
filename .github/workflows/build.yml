@@ -38,9 +38,11 @@ jobs:
 
       - name: Restore fixed signing key
         run: |
-          mkdir -p ~/.android
+          # Linux 上 AGP 实际读取 ~/.config/.android/debug.keystore，旧路径 ~/.android 也一并写入兜底
+          mkdir -p ~/.android ~/.config/.android
           base64 -d signing/debug.keystore.b64 > ~/.android/debug.keystore
-          chmod 600 ~/.android/debug.keystore
+          cp ~/.android/debug.keystore ~/.config/.android/debug.keystore
+          chmod 600 ~/.android/debug.keystore ~/.config/.android/debug.keystore
 
       - name: Set up Gradle (wrapper)
         uses: gradle/actions/setup-gradle@v4

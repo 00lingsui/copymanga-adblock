@@ -1,6 +1,6 @@
 # signing/ —— 固定调试签名
 
-`debug.keystore.b64` 是本机 `~/.android/debug.keystore` 的 Base64 副本，CI 构建时还原到 `~/.android/debug.keystore`，**不要替换或删除**。
+`debug.keystore.b64` 是本机 `~/.android/debug.keystore` 的 Base64 副本，CI 构建时还原到 `~/.android/debug.keystore` **和** `~/.config/.android/debug.keystore`（Ubuntu runner 上 AGP 实际读取后者），**不要替换或删除**。
 
 - keyAlias：`androiddebugkey`
 - storePassword / keyPassword：`android`
