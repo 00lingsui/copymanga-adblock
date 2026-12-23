@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  色板 · 浅色主题。
+
+  md_*    ：MD3E（Material 3 Expressive）色板，seed 取自拷贝漫画官方图标 #1890E6。
+            v1.10.0 起按 Expressive 规范调高饱和与对比（primary #0B6BCB），
+            卡片改用 tonal 色面（md_card_bg）而非纯白。
+  miuix_* ：MIUIX 风格色板 —— 灰底白卡、蓝色强调（#3482FF），
+            与 MD3E 的高饱和 tonal 路线形成明显区隔。
+
+  两套皮肤由 Theme.CopyMangaAdBlock（MD3E）/ Theme.CopyMangaAdBlock.MiuiX 选用，
+  深色覆盖见 values-night/colors.xml。
+-->
+<resources>
+    <!-- ==================== MD3E ==================== -->
+    <color name="md_primary">#0B6BCB</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#D3E4FF</color>
+    <color name="md_on_primary_container">#001D36</color>
+
+    <color name="md_secondary">#535F70</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#D7E3F7</color>
+    <color name="md_on_secondary_container">#101C2B</color>
+
+    <color name="md_tertiary">#00696D</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#9CF1F4</color>
+    <color name="md_on_tertiary_container">#002021</color>
+
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+
+    <color name="md_background">#F7F9FF</color>
+    <color name="md_on_background">#191C20</color>
+    <color name="md_surface">#F7F9FF</color>
+    <color name="md_on_surface">#191C20</color>
+    <color name="md_surface_variant">#DFE2EB</color>
+    <color name="md_on_surface_variant">#43474E</color>
+
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#F1F3FA</color>
+    <color name="md_surface_container">#ECEEF4</color>
+    <color name="md_surface_container_high">#E6E8EF</color>
+    <color name="md_surface_container_highest">#E0E2E9</color>
+
+    <!-- Expressive：卡片用带蓝调的 tonal 色面，和页面底色拉开层次 -->
+    <color name="md_card_bg">#E9EFF9</color>
+    <!-- Expressive：开启行的淡色底（品牌蓝 12% / 错误色 12%） -->
+    <color name="md_row_on">#1F0B6BCB</color>
+    <color name="md_row_warn">#1FBA1A1A</color>
+
+    <color name="md_outline">#73777F</color>
+    <color name="md_outline_variant">#C3C7CF</color>
+
+    <!-- 反色表面（底部提示条：浅色主题下用深底浅字） -->
+    <color name="md_inverse_surface">#2E3135</color>
+    <color name="md_inverse_on_surface">#EFF0F7</color>
+
+    <!-- 涟漪/按压高亮：主色低透明度 -->
+    <color name="md_ripple">#1F0B6BCB</color>
+    <color name="md_ripple_on_primary">#33FFFFFF</color>
+
+    <!-- 启动图标底色：拷贝漫画官方品牌蓝（从官方 APK 图标采样） -->
+    <color name="ic_launcher_background">#1890E6</color>
+
+    <!-- ==================== MIUIX ==================== -->
+    <color name="miuix_page_bg">#F2F4F8</color>
+    <color name="miuix_card_bg">#FFFFFF</color>
+    <color name="miuix_accent">#3482FF</color>
+    <color name="miuix_accent_container">#DCE9FF</color>
+    <color name="miuix_on_accent_container">#0A2A5E</color>
+
+    <color name="miuix_on_surface">#1A1C20</color>
+    <color name="miuix_on_surface_variant">#5B6472</color>
+
+    <color name="miuix_hero_title">#1A1C20</color>
+    <color name="miuix_hero_sub">#6B7280</color>
+    <color name="miuix_hero_badge_bg">#E8F1FF</color>
+    <color name="miuix_hero_chip_bg">#EDF0F6</color>
+    <color name="miuix_hero_chip_fg">#5B6472</color>
+    <color name="miuix_hero_watermark">#3482FF</color>
+
+    <color name="miuix_row_on">#EAF1FE</color>
+    <color name="miuix_row_warn">#FDECEA</color>
+
+    <color name="miuix_input_bg">#FFFFFF</color>
+    <color name="miuix_input_stroke">#E2E5EC</color>
+    <color name="miuix_button_filled">#3482FF</color>
+    <color name="miuix_button_stroke">#D9DEE7</color>
+    <color name="miuix_divider">#E5E8EF</color>
+    <color name="miuix_snackbar">#1F2329</color>
+
+    <color name="miuix_switch_on_thumb">#3482FF</color>
+    <color name="miuix_switch_on_track">#CBDDFF</color>
+    <color name="miuix_switch_off_thumb">#FFFFFF</color>
+    <color name="miuix_switch_off_track">#E5E8EF</color>
+
+    <color name="miuix_neutral_container">#EDF0F6</color>
+    <color name="miuix_on_neutral_container">#4B5563</color>
+    <color name="miuix_off_container">#E7EAF0</color>
+    <color name="miuix_on_off_container">#6B7280</color>
+    <color name="miuix_dot_off">#C4CAD4</color>
+</resources>

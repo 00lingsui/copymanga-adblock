@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  hero 区专用的图标前景：与 ic_launcher_foreground 同一套图形，
+  但放大 1.5 倍居中 —— adaptive icon 自带的安全区留白在页面里会显得空，
+  这里取消留白让图形撑满徽章。tint 由布局侧指定（品牌蓝）。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <group
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:translateX="-27"
+        android:translateY="-27">
+
+        <path
+            android:pathData="M31.4,72.96 A29.5,29.5 0 1,1 68.75,79.55"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5.6"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+        <path
+            android:pathData="M73.92,37.29 A26,26 0 1,1 41,31.48"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="5.6"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,54 Q47.86,41.42 59.85,28.67 Q60.14,41.42 54,54 Z M54,54 Q61.83,42.39 78.86,46.4 Q67.97,53.02 54,54 Z M54,54 Q67.97,54.98 73.02,71.73 Q61.83,65.61 54,54 Z M54,54 Q60.14,66.58 48.15,79.33 Q47.86,66.58 54,54 Z M54,54 Q46.17,65.61 29.14,61.6 Q40.03,54.98 54,54 Z M54,54 Q40.03,53.02 34.98,36.27 Q46.17,42.39 54,54 Z" />
+        <path
+            android:pathData="M54,45.5 L61.36,49.75 L61.36,58.25 L54,62.5 L46.64,58.25 L46.64,49.75 Z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.6"
+            android:fillColor="#00000000" />
+        <!-- tint 场景下整图单色，中心就是一个实心圆点 -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M54,49.2 A4.8,4.8 0 1,1 53.99,49.2 Z" />
+
+    </group>
+
+</vector>

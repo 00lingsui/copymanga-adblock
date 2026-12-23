@@ -1,0 +1,1005 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  模块设置页 · MD3 观感（framework 自绘版，v1.10.0 起支持 MD3E / MIUIX 双皮肤）
+
+  结构与观感与之前完全一致，但**不使用 Material Components 库**：
+  CoordinatorLayout → FrameLayout、NestedScrollView → ScrollView、
+  MaterialCardView → LinearLayout + ?attr/cmabCardBg、
+  MaterialButton → Button + ?attr/cmabButton*Bg（含 ripple）。
+  所有装饰一律引用 ?attr/cmabXxx（见 values/attrs.xml），
+  两套主题分别赋值，设置页切换皮肤时原地 setTheme + 重建视图（不走 Activity 过场，无缩放动画）。
+  这样 APK 不再背负 3 MB dex + 1 MB 资源表。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/cmabPageBg"
+    android:fitsSystemWindows="true">
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="22dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="40dp">
+
+            <!-- ================= 头部（hero 卡，随皮肤切换：MD3E 渐变 / MIUIX 白卡） ================= -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/cmabHeroBg"
+                android:paddingStart="20dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp">
+
+                <!-- 右上角半透明图标水印 -->
+                <ImageView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="top|end"
+                    android:alpha="0.14"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_hero_mark"
+                    android:tint="?attr/cmabHeroWatermarkTint" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:background="?attr/cmabHeroBadgeBg"
+                        android:importantForAccessibility="no"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_hero_mark"
+                        android:tint="?attr/cmabHeroMarkTint" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/app_name"
+                            android:textColor="?attr/cmabHeroTitleColor"
+                            android:textSize="?attr/cmabHeroTitleSize"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:alpha="0.85"
+                            android:text="广告退散，安心看漫 · LSPosed 模块"
+                            android:textColor="?attr/cmabHeroSubColor"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- hero 底部白字胶囊行 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/cmabChipBg"
+                        android:backgroundTint="?attr/cmabHeroChipBg"
+                        android:includeFontPadding="false"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="静态作用域 · 仅拷贝漫画"
+                        android:textColor="?attr/cmabHeroChipFg"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="?attr/cmabChipBg"
+                        android:backgroundTint="?attr/cmabHeroChipBg"
+                        android:includeFontPadding="false"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="API 102"
+                        android:textColor="?attr/cmabHeroChipFg"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ================= 界面风格（MD3E / MIUIX 双皮肤切换） ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_palette"
+                        android:tint="?attr/cmabAccent" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="界面风格"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+
+                    <TextView
+                        android:id="@+id/chip_style"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/cmabChipBg"
+                        android:includeFontPadding="false"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="MD3E"
+                        android:textAppearance="@style/TextAppearance.CopyManga.LabelMedium" />
+                </LinearLayout>
+
+                <!-- 两块可选皮肤预览（内容由 MainActivity 程序化构建） -->
+                <LinearLayout
+                    android:id="@+id/container_style"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="MD3E：高饱和品牌蓝 · tonal 色面 · 大圆角全胶囊，灵动年轻。MIUIX：灰底白卡 · HyperOS 蓝强调 · 圆角方形徽章，清爽像系统设置。点一下立即切换，只影响本页观感，不改变任何拦截行为。"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+            </LinearLayout>
+
+            <!-- ================= 运行状态 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check_circle"
+                        android:tint="?attr/cmabAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="运行状态"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+                </LinearLayout>
+
+                <!-- 行：作用域 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="模块作用域"
+                            android:textAppearance="@style/TextAppearance.CopyManga.BodyLarge" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="monospace"
+                            android:text="com.copymanga.app"
+                            android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/chip_scope"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:background="?attr/cmabChipBg"
+                        android:includeFontPadding="false"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="静态声明"
+                        android:textAppearance="@style/TextAppearance.CopyManga.LabelMedium" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:alpha="0.6"
+                    android:background="?attr/cmabDivider" />
+
+                <!-- 行：目标应用 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/iv_app_icon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:contentDescription="拷贝漫画"
+                        android:src="@mipmap/ic_launcher" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="目标应用"
+                            android:textAppearance="@style/TextAppearance.CopyManga.BodyLarge" />
+
+                        <TextView
+                            android:id="@+id/tv_target"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="检测中…"
+                            android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/chip_target"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:background="?attr/cmabChipBg"
+                        android:includeFontPadding="false"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:textAppearance="@style/TextAppearance.CopyManga.LabelMedium" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:alpha="0.6"
+                    android:background="?attr/cmabDivider" />
+
+                <!-- 行：框架 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="框架要求"
+                            android:textAppearance="@style/TextAppearance.CopyManga.BodyLarge" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="需支持 libxposed API 102 的 LSPosed"
+                            android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/chip_framework"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:background="?attr/cmabChipBg"
+                        android:includeFontPadding="false"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="API 102"
+                        android:textAppearance="@style/TextAppearance.CopyManga.LabelMedium" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ================= 拦截层 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_layers"
+                        android:tint="?attr/cmabAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="已启用的拦截层"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/container_safe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:id="@+id/container_log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="这些是默认开启的安全层，不干预 App 的加载与回调时序。改动约 1 秒内生效，无需重启拷贝漫画。"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+            </LinearLayout>
+
+            <!-- ================= 拦截统计 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_check_circle"
+                        android:tint="?attr/cmabAccent" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="拦截统计"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+
+                    <TextView
+                        android:id="@+id/chip_stats"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/cmabChipBg"
+                        android:includeFontPadding="false"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
+                        android:text="未检测到"
+                        android:textAppearance="@style/TextAppearance.CopyManga.LabelMedium" />
+                </LinearLayout>
+
+                <!-- 总数 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_stats_total"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="—"
+                        android:textColor="?attr/cmabAccent"
+                        android:textSize="34sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="次拦截 · 本次运行"
+                        android:textAppearance="@style/TextAppearance.CopyManga.BodyMedium" />
+                </LinearLayout>
+
+                <!-- 分类 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="隐藏广告视图" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_views"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="关闭广告弹窗" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_windows"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="关闭广告页" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_activities"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="拦截广告请求" />
+
+                    <TextView
+                        android:id="@+id/tv_stats_hosts"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_stats_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="打开一次拷贝漫画后，这里会显示实时拦截计数"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="数字在涨 = 模块在工作；一直为 0 而广告还在 = 规则漏了，去下面加自定义前缀。"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+            </LinearLayout>
+
+            <!-- ================= 激进模式 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_block"
+                        android:tint="@color/md_on_surface_variant" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="激进模式"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/container_aggressive"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="拦截 SDK 初始化 / 加载 / 展示可以做到一个广告请求都不发，但加固环境下可能让 App 空指针闪退，因此默认关闭。改动约 1 秒内生效，哪个层出问题就单独关掉哪个。"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+            </LinearLayout>
+
+            <!-- ================= 急停开关 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_warning"
+                        android:tint="@color/md_error" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="急停开关"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="若拷贝漫画出现闪退 / 卡死 / 白屏，拨上面的开关即可让整个模块静默 —— 不隐藏任何广告、不关任何页面，约 1 秒内生效，不用卸载、不用重装。拨回即恢复。"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodyMedium" />
+
+                <LinearLayout
+                    android:id="@+id/container_kill"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Android 10 及以下的老办法：在下面这个路径建一个空的 cmab_stop.txt 文件，强制停止并重开 App，同样整体静默；删掉重启即恢复。Android 11+ 系统已不允许访问该目录，请用上面的开关。"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_notice"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        android:id="@+id/tv_stop_path"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:text="/sdcard/Android/data/com.copymanga.app/files/cmab_stop.txt"
+                        android:textAppearance="@style/TextAppearance.CopyManga.BodySmall"
+                        android:textColor="@color/md_on_error_container" />
+
+                    <Button
+                        android:id="@+id/btn_copy_path"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:background="?attr/cmabButtonTextBg"
+                        android:drawableStart="@drawable/ic_copy"
+                        android:drawablePadding="6dp"
+                        android:drawableTint="@color/md_on_error_container"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="8dp"
+                        android:stateListAnimator="@null"
+                        android:text="复制路径"
+                        android:textAllCaps="false"
+                        android:textColor="@color/md_on_error_container"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ================= 自定义广告规则 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_extension"
+                        android:tint="?attr/cmabAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="自定义广告规则"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="3dp"
+                    android:text="拷贝漫画更新后混进了新广告 SDK？把它的包名前缀加进来（每行一个或用逗号分隔），例如 com.example.ads。命中前缀的 View / Activity / 弹窗都会被拦截。保存后约 1 秒生效，无需重启。"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodyMedium" />
+
+                <EditText
+                    android:id="@+id/et_prefixes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="?attr/cmabInputBg"
+                    android:gravity="top|start"
+                    android:hint="com.example.ads&#10;com.another.sdk"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:minLines="2"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="10dp"
+                    android:textAppearance="@style/TextAppearance.CopyManga.BodyMedium"
+                    android:textColor="@color/md_on_surface" />
+
+                <Button
+                    android:id="@+id/btn_save_prefixes"
+                    style="@style/Widget.CopyManga.Button.Outlined"
+                    android:drawableStart="@drawable/ic_check_circle"
+                    android:text="保存规则" />
+            </LinearLayout>
+
+            <!-- ================= 关于 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_info"
+                        android:tint="?attr/cmabAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="关于"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="模块版本" />
+
+                    <TextView
+                        android:id="@+id/tv_version"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="生效范围" />
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowValue"
+                        android:text="仅拷贝漫画进程" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="数据处理" />
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowValue"
+                        android:text="不采集、不上传" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="实测集成" />
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowValue"
+                        android:text="13+ 家广告 SDK" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ================= 诊断信息 ================= -->
+            <LinearLayout style="@style/Widget.CopyManga.Card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_info"
+                        android:tint="?attr/cmabAccent" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="诊断信息"
+                        android:textAppearance="@style/TextAppearance.CopyManga.TitleMedium" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="设备" />
+
+                    <TextView
+                        android:id="@+id/diag_device"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="系统" />
+
+                    <TextView
+                        android:id="@+id/diag_system"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="框架" />
+
+                    <TextView
+                        android:id="@+id/diag_framework"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="目标 App" />
+
+                    <TextView
+                        android:id="@+id/diag_target"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="配置通道" />
+
+                    <TextView
+                        android:id="@+id/diag_config"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="急停开关" />
+
+                    <TextView
+                        android:id="@+id/diag_kill"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="自定义规则" />
+
+                    <TextView
+                        android:id="@+id/diag_rules"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Widget.CopyManga.RowLabel"
+                        android:text="拦截统计" />
+
+                    <TextView
+                        android:id="@+id/diag_stats"
+                        style="@style/Widget.CopyManga.RowValue" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btn_copy_diag"
+                    style="@style/Widget.CopyManga.Button.Outlined"
+                    android:drawableStart="@drawable/ic_copy"
+                    android:text="复制诊断信息" />
+            </LinearLayout>
+
+            <!-- ================= 引导按钮 ================= -->
+            <Button
+                android:id="@+id/btn_open"
+                style="@style/Widget.CopyManga.Button.Filled"
+                android:layout_marginTop="22dp"
+                android:drawableStart="@drawable/ic_menu_book"
+                android:text="打开拷贝漫画" />
+
+            <Button
+                android:id="@+id/btn_manager"
+                style="@style/Widget.CopyManga.Button.Outlined"
+                android:drawableStart="@drawable/ic_extension"
+                android:text="打开 LSPosed 管理器" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="首次使用：在 LSPosed 里启用模块 → 强制停止拷贝漫画 → 重新打开。作用域已由模块静态声明，无需手动勾选。"
+                android:textAlignment="center"
+                android:textAppearance="@style/TextAppearance.CopyManga.BodySmall" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

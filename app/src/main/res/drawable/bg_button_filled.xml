@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 填充按钮：primary 底 + onPrimary 文字，56dp 高度配 28dp 圆角 = 全胶囊。
+     RippleDrawable 是 framework 自带能力（API 21+），无需第三方库。 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/md_ripple_on_primary">
+
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="28dp" />
+            <solid android:color="@color/md_primary" />
+        </shape>
+    </item>
+
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <corners android:radius="28dp" />
+            <solid android:color="#FFFFFFFF" />
+        </shape>
+    </item>
+
+</ripple>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">拷贝漫画去广告</string>
+    <string name="module_description">屏蔽「拷贝漫画」(com.copymanga.app) 的开屏、插屏、横幅与信息流广告。基于 libxposed 现代 API (API 102)。</string>
+</resources>

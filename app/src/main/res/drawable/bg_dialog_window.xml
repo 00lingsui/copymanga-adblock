@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 对话框窗口背景：外层 inset 提供左右留白（framework 自带对话框背景的做法），
+     内层为 MD3 圆角形状。 -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetBottom="8dp"
+    android:insetLeft="16dp"
+    android:insetRight="16dp"
+    android:insetTop="8dp">
+    <shape android:shape="rectangle">
+        <corners android:radius="28dp" />
+        <solid android:color="@color/md_surface_container_high" />
+    </shape>
+</inset>

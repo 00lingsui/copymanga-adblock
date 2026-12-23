@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MD3E 头部渐变卡（v1.10.0 Expressive 化）：品牌蓝 → 天蓝三档渐变，
+  圆角从 24dp 放大到 30dp，配合 26sp 粗体标题，做整个页面的视觉锚点。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="30dp" />
+    <gradient
+        android:angle="315"
+        android:startColor="#0A62D0"
+        android:centerColor="#1890E6"
+        android:endColor="#64C1FF"
+        android:type="linear" />
+</shape>

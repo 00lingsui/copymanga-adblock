@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MIUIX 描边按钮：白底 + 细灰描边 + 蓝字，圆角 14dp。
+  （MD3E 版为透明底 + outline 描边 + 全胶囊。）
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#1F3482FF">
+
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <solid android:color="@color/miuix_card_bg" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/miuix_button_stroke" />
+        </shape>
+    </item>
+
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <solid android:color="#FFFFFFFF" />
+        </shape>
+    </item>
+
+</ripple>

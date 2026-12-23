@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  启动图标前景 · 复刻拷贝漫画官方图标的构图：
+  六瓣旋涡星 + 双轨交错圆弧 + 中心六边形环/圆点，纯矢量（约 2 KB）。
+  背景色见 colors.xml 的 ic_launcher_background（#1890E6，官方品牌蓝）。
+  adaptive icon 的安全圆半径约 33dp：最外弧 29.5+2.8=32.3，瓣尖 26，均在安全区内。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 双轨交错弧（半径 29.5 / 26，各约 280°，端头圆帽） -->
+    <path
+        android:pathData="M31.4,72.96 A29.5,29.5 0 1,1 68.75,79.55"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M73.92,37.29 A26,26 0 1,1 41,31.48"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5.6"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- 六瓣旋涡星 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,54 Q47.86,41.42 59.85,28.67 Q60.14,41.42 54,54 Z M54,54 Q61.83,42.39 78.86,46.4 Q67.97,53.02 54,54 Z M54,54 Q67.97,54.98 73.02,71.73 Q61.83,65.61 54,54 Z M54,54 Q60.14,66.58 48.15,79.33 Q47.86,66.58 54,54 Z M54,54 Q46.17,65.61 29.14,61.6 Q40.03,54.98 54,54 Z M54,54 Q40.03,53.02 34.98,36.27 Q46.17,42.39 54,54 Z" />
+
+    <!-- 中心六边形环 + 圆点 + 蓝芯 -->
+    <path
+        android:pathData="M54,45.5 L61.36,49.75 L61.36,58.25 L54,62.5 L46.64,58.25 L46.64,49.75 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:fillColor="#00000000" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,49.2 A4.8,4.8 0 1,1 53.99,49.2 Z" />
+    <path
+        android:fillColor="#1890E6"
+        android:pathData="M54,52 A2,2 0 1,1 53.99,52 Z" />
+
+</vector>

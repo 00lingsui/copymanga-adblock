@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MIUIX hero 图标徽章：HyperOS 风格**圆角方形**（24% 圆角）+ 浅蓝底，
+  与 MD3E 的白色正圆徽章刻意区分。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="13dp" />
+    <solid android:color="@color/miuix_hero_badge_bg" />
+</shape>

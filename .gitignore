@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Android Studio
+.idea/
+*.iml
+local.properties
+
+# 签名
+keystore.properties
+*.jks
+*.keystore
+
+# 本地产物
+*.apk
+
+# --- 盘点整理追加（2026-12-23） ---
+.workbuddy/
+*.log
+.kotlin/

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Android 11+ 的包可见性：只有声明过的包名才能被查询到。
+      这里声明目标 App 与常见 Xposed 管理器，用于设置页的"是否已安装"判断与一键跳转。
+    -->
+    <queries>
+        <package android:name="com.copymanga.app" />
+        <package android:name="org.lsposed.manager" />
+        <package android:name="io.github.lsposed.manager" />
+        <package android:name="de.robv.android.xposed.installer" />
+        <package android:name="com.solohsu.android.edxp.manager" />
+        <package android:name="org.meowcat.edxposed.manager" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:description="@string/module_description"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CopyMangaAdBlock">
+
+        <!--
+          v1.9.0 配置通道：hook 跑在拷贝漫画进程里，读不到本进程的 SharedPreferences，
+          公共目录文件在 Android 11+ 分区存储下也读不到。唯一"零权限、全版本一致"的
+          跨进程通道就是本 provider —— 只读，只回一包布尔开关，不提供任何写入口。
+        -->
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="com.chunse.copymanga.adblock.config"
+            android:exported="true"
+            android:grantUriPermissions="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  皮肤属性契约（v1.10.0 双皮肤：MD3E / MIUIX）。
+
+  布局与代码不直接引用具体 drawable/color，而是引用这里的 ?attr/cmabXxx；
+  两套主题（Theme.CopyMangaAdBlock / Theme.CopyMangaAdBlock.MiuiX）各自给这些
+  属性赋不同的值，设置页切换风格时 setTheme + recreate 即整体换肤。
+
+  约定：颜色类属性一律在主题里引用 @color/xxx 资源（不用字面量），
+  这样 Skin.color() 可以统一走 resourceId 解析，深色模式也自动生效。
+-->
+<resources>
+    <!-- 页面 / 分割线 / 强调色 -->
+    <attr name="cmabPageBg" format="color|reference" />
+    <attr name="cmabDivider" format="color|reference" />
+    <attr name="cmabAccent" format="color|reference" />
+    <attr name="cmabDotOn" format="color|reference" />
+    <attr name="cmabDotOff" format="color|reference" />
+
+    <!-- 头部 hero 卡 -->
+    <attr name="cmabHeroBg" format="reference" />
+    <attr name="cmabHeroBadgeBg" format="reference" />
+    <attr name="cmabHeroMarkTint" format="color|reference" />
+    <attr name="cmabHeroTitleColor" format="color|reference" />
+    <attr name="cmabHeroSubColor" format="color|reference" />
+    <attr name="cmabHeroChipBg" format="color|reference" />
+    <attr name="cmabHeroChipFg" format="color|reference" />
+    <attr name="cmabHeroWatermarkTint" format="color|reference" />
+    <attr name="cmabHeroTitleSize" format="dimension" />
+
+    <!-- 卡片 / 胶囊 / 行 / 按钮 / 输入框 / 提示条 -->
+    <attr name="cmabCardBg" format="reference" />
+    <attr name="cmabChipBg" format="reference" />
+    <attr name="cmabRowOnBg" format="reference" />
+    <attr name="cmabRowWarnBg" format="reference" />
+    <attr name="cmabButtonFilledBg" format="reference" />
+    <attr name="cmabButtonOutlinedBg" format="reference" />
+    <attr name="cmabButtonTextBg" format="reference" />
+    <attr name="cmabInputBg" format="reference" />
+    <attr name="cmabSnackbarBg" format="reference" />
+
+    <!-- 状态胶囊四态配色（styleChip 用） -->
+    <attr name="cmabChipOnBg" format="color|reference" />
+    <attr name="cmabChipOnFg" format="color|reference" />
+    <attr name="cmabChipNeutralBg" format="color|reference" />
+    <attr name="cmabChipNeutralFg" format="color|reference" />
+    <attr name="cmabChipOffBg" format="color|reference" />
+    <attr name="cmabChipOffFg" format="color|reference" />
+    <attr name="cmabChipWarnBg" format="color|reference" />
+    <attr name="cmabChipWarnFg" format="color|reference" />
+
+    <!-- Switch 四色（thumb / track × 开 / 关） -->
+    <attr name="cmabSwitchOnThumb" format="color|reference" />
+    <attr name="cmabSwitchOnTrack" format="color|reference" />
+    <attr name="cmabSwitchOffThumb" format="color|reference" />
+    <attr name="cmabSwitchOffTrack" format="color|reference" />
+</resources>

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主题体系 · 纯 framework（不依赖 Material Components / AppCompat）。
+
+  v1.10.0 起支持两套皮肤，由设置页「界面风格」切换（setTheme + recreate）：
+    · Theme.CopyMangaAdBlock            —— MD3E（默认）：高饱和品牌蓝、tonal 色面、大圆角、全胶囊
+    · Theme.CopyMangaAdBlock.MiuiX      —— MIUIX：灰底白卡、HyperOS 蓝强调、圆角方形徽章
+
+  皮肤差异全部通过 values/attrs.xml 里的 cmab* 属性下发；布局与代码只引用
+  ?attr/cmabXxx，不直接写死 drawable / color。深色版见 values-night/themes.xml。
+
+  注意：values-night 里的同名 style 是「整体替换」而非逐项合并，
+  所以每个主题在浅色/深色目录里各写一份完整定义。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.CopyMangaAdBlock" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- 强调色（对话框按钮、EditText 光标、涟漪等） -->
+        <item name="android:colorPrimary">@color/md_primary</item>
+        <item name="android:colorPrimaryDark">@color/md_primary_container</item>
+        <item name="android:colorAccent">@color/md_primary</item>
+
+        <!-- 页面底色与默认文字色 -->
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="android:windowBackground">@color/md_background</item>
+        <item name="android:textColorPrimary">@color/md_on_background</item>
+        <item name="android:textColorSecondary">@color/md_on_surface_variant</item>
+        <item name="android:textColorHint">@color/md_outline</item>
+
+        <item name="android:alertDialogTheme">@style/Theme.CopyMangaAdBlock.Dialog</item>
+    </style>
+
+    <!-- ==================== 皮肤一：MD3E（默认） ==================== -->
+    <style name="Theme.CopyMangaAdBlock" parent="Base.Theme.CopyMangaAdBlock">
+        <!-- edge-to-edge：状态栏/导航栏透明；浅色主题下栏内图标用深色 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- 皮肤属性：页面 / 强调色 / 圆点 -->
+        <item name="cmabPageBg">@color/md_background</item>
+        <item name="cmabDivider">@color/md_outline_variant</item>
+        <item name="cmabAccent">@color/md_primary</item>
+        <item name="cmabDotOn">@color/md_primary</item>
+        <item name="cmabDotOff">@color/md_outline</item>
+
+        <!-- 皮肤属性：hero 渐变卡 + 白色圆形徽章 + 白字 -->
+        <item name="cmabHeroBg">@drawable/bg_hero</item>
+        <item name="cmabHeroBadgeBg">@drawable/bg_icon_badge</item>
+        <item name="cmabHeroMarkTint">@color/md_primary</item>
+        <item name="cmabHeroTitleColor">#FFFFFFFF</item>
+        <item name="cmabHeroSubColor">#D6FFFFFF</item>
+        <item name="cmabHeroChipBg">#33FFFFFF</item>
+        <item name="cmabHeroChipFg">#FFFFFFFF</item>
+        <item name="cmabHeroWatermarkTint">#FFFFFFFF</item>
+        <item name="cmabHeroTitleSize">26sp</item>
+
+        <!-- 皮肤属性：卡片 / 胶囊 / 行 / 按钮 / 输入框 / 提示条 -->
+        <item name="cmabCardBg">@drawable/bg_card</item>
+        <item name="cmabChipBg">@drawable/bg_chip</item>
+        <item name="cmabRowOnBg">@drawable/bg_row_on</item>
+        <item name="cmabRowWarnBg">@drawable/bg_row_warn</item>
+        <item name="cmabButtonFilledBg">@drawable/bg_button_filled</item>
+        <item name="cmabButtonOutlinedBg">@drawable/bg_button_outlined</item>
+        <item name="cmabButtonTextBg">@drawable/bg_button_text</item>
+        <item name="cmabInputBg">@drawable/bg_input</item>
+        <item name="cmabSnackbarBg">@drawable/bg_snackbar</item>
+
+        <!-- 皮肤属性：状态胶囊四态 -->
+        <item name="cmabChipOnBg">@color/md_primary_container</item>
+        <item name="cmabChipOnFg">@color/md_on_primary_container</item>
+        <item name="cmabChipNeutralBg">@color/md_secondary_container</item>
+        <item name="cmabChipNeutralFg">@color/md_on_secondary_container</item>
+        <item name="cmabChipOffBg">@color/md_surface_container_highest</item>
+        <item name="cmabChipOffFg">@color/md_on_surface_variant</item>
+        <item name="cmabChipWarnBg">@color/md_error_container</item>
+        <item name="cmabChipWarnFg">@color/md_on_error_container</item>
+
+        <!-- 皮肤属性：Switch 四色 -->
+        <item name="cmabSwitchOnThumb">@color/md_primary</item>
+        <item name="cmabSwitchOnTrack">@color/md_primary_container</item>
+        <item name="cmabSwitchOffThumb">@color/md_outline</item>
+        <item name="cmabSwitchOffTrack">@color/md_surface_container_highest</item>
+    </style>
+
+    <!-- ==================== 皮肤二：MIUIX ==================== -->
+    <!--
+      继承 MD3E 主题（只覆写皮肤属性与 framework 色），
+      values-night 里的同名 style 在深色下自动接力。
+    -->
+    <style name="Theme.CopyMangaAdBlock.MiuiX" parent="Theme.CopyMangaAdBlock">
+        <item name="android:colorBackground">@color/miuix_page_bg</item>
+        <item name="android:windowBackground">@color/miuix_page_bg</item>
+        <item name="android:colorPrimary">@color/miuix_accent</item>
+        <item name="android:colorAccent">@color/miuix_accent</item>
+        <item name="android:textColorHint">@color/miuix_on_surface_variant</item>
+
+        <item name="cmabPageBg">@color/miuix_page_bg</item>
+        <item name="cmabDivider">@color/miuix_divider</item>
+        <item name="cmabAccent">@color/miuix_accent</item>
+        <item name="cmabDotOn">@color/miuix_accent</item>
+        <item name="cmabDotOff">@color/miuix_dot_off</item>
+
+        <!-- hero：白卡 + 深色标题 + 浅蓝圆角方形徽章 -->
+        <item name="cmabHeroBg">@drawable/bg_hero_miuix</item>
+        <item name="cmabHeroBadgeBg">@drawable/bg_icon_badge_miuix</item>
+        <item name="cmabHeroMarkTint">@color/miuix_accent</item>
+        <item name="cmabHeroTitleColor">@color/miuix_hero_title</item>
+        <item name="cmabHeroSubColor">@color/miuix_hero_sub</item>
+        <item name="cmabHeroChipBg">@color/miuix_hero_chip_bg</item>
+        <item name="cmabHeroChipFg">@color/miuix_hero_chip_fg</item>
+        <item name="cmabHeroWatermarkTint">@color/miuix_hero_watermark</item>
+        <item name="cmabHeroTitleSize">20sp</item>
+
+        <item name="cmabCardBg">@drawable/bg_card_miuix</item>
+        <item name="cmabChipBg">@drawable/bg_chip_miuix</item>
+        <item name="cmabRowOnBg">@drawable/bg_row_on_miuix</item>
+        <item name="cmabRowWarnBg">@drawable/bg_row_warn_miuix</item>
+        <item name="cmabButtonFilledBg">@drawable/bg_button_filled_miuix</item>
+        <item name="cmabButtonOutlinedBg">@drawable/bg_button_outlined_miuix</item>
+        <item name="cmabButtonTextBg">@drawable/bg_button_text_miuix</item>
+        <item name="cmabInputBg">@drawable/bg_input_miuix</item>
+        <item name="cmabSnackbarBg">@drawable/bg_snackbar_miuix</item>
+
+        <item name="cmabChipOnBg">@color/miuix_accent_container</item>
+        <item name="cmabChipOnFg">@color/miuix_on_accent_container</item>
+        <item name="cmabChipNeutralBg">@color/miuix_neutral_container</item>
+        <item name="cmabChipNeutralFg">@color/miuix_on_neutral_container</item>
+        <item name="cmabChipOffBg">@color/miuix_off_container</item>
+        <item name="cmabChipOffFg">@color/miuix_on_off_container</item>
+        <item name="cmabChipWarnBg">@color/md_error_container</item>
+        <item name="cmabChipWarnFg">@color/md_on_error_container</item>
+
+        <item name="cmabSwitchOnThumb">@color/miuix_switch_on_thumb</item>
+        <item name="cmabSwitchOnTrack">@color/miuix_switch_on_track</item>
+        <item name="cmabSwitchOffThumb">@color/miuix_switch_off_thumb</item>
+        <item name="cmabSwitchOffTrack">@color/miuix_switch_off_track</item>
+    </style>
+
+    <style name="Theme.CopyMangaAdBlock.Dialog" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/md_primary</item>
+        <item name="android:textColorPrimary">@color/md_on_surface</item>
+        <item name="android:textColorSecondary">@color/md_on_surface_variant</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_window</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+    </style>
+
+    <!--
+      命名空间锚点。aapt2 对 style 名里的点号有隐式继承规则：A.B.C 会去找 A.B 作为父级，
+      找不到就直接链接失败。这两个空 style（parent="" 显式声明无父）用来把继承链锚住，
+      Widget.CopyManga.Button.Filled 也正是靠它继承到 Widget.CopyManga.Button。
+    -->
+    <style name="TextAppearance.CopyManga" parent="" />
+
+    <style name="Widget.CopyManga" parent="" />
+
+    <!-- ============ 文字层级（对应 MD3 type scale，去掉 Material 依赖后自建） ============ -->
+
+    <style name="TextAppearance.CopyManga.HeadlineSmall">
+        <item name="android:textSize">23sp</item>
+        <item name="android:textColor">@color/md_on_surface</item>
+    </style>
+
+    <style name="TextAppearance.CopyManga.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/md_on_surface</item>
+    </style>
+
+    <style name="TextAppearance.CopyManga.BodyLarge">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/md_on_surface</item>
+    </style>
+
+    <style name="TextAppearance.CopyManga.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/md_on_surface_variant</item>
+    </style>
+
+    <style name="TextAppearance.CopyManga.BodySmall">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/md_on_surface_variant</item>
+    </style>
+
+    <style name="TextAppearance.CopyManga.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/md_on_primary_container</item>
+    </style>
+
+    <!-- ============ 组件样式（底色一律走 ?attr，随皮肤切换） ============ -->
+
+    <style name="Widget.CopyManga.RowLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textAppearance">@style/TextAppearance.CopyManga.BodyMedium</item>
+    </style>
+
+    <style name="Widget.CopyManga.RowValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">end</item>
+        <item name="android:textAppearance">@style/TextAppearance.CopyManga.BodyMedium</item>
+        <item name="android:textColor">@color/md_on_surface</item>
+    </style>
+
+    <!-- MD3 填充卡片（自绘，替代 MaterialCardView） -->
+    <style name="Widget.CopyManga.Card">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">?attr/cmabCardBg</item>
+        <item name="android:padding">18dp</item>
+    </style>
+
+    <style name="Widget.CopyManga.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <!--
+          左右对称水平内边距：drawableStart 锚定在内容区左缘，仅靠 drawablePadding
+          调不了图标与左边缘的距离。20dp 让图标不贴边，文字仍居中于剩余区域
+          （文字中心 = 宽/2 + 图标宽/2，与 padding 取值无关，不会把文字带偏）。
+        -->
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawablePadding">10dp</item>
+    </style>
+
+    <style name="Widget.CopyManga.Button.Filled">
+        <item name="android:background">?attr/cmabButtonFilledBg</item>
+        <item name="android:textColor">@color/md_on_primary</item>
+        <item name="android:drawableTint">@color/md_on_primary</item>
+    </style>
+
+    <style name="Widget.CopyManga.Button.Outlined">
+        <item name="android:background">?attr/cmabButtonOutlinedBg</item>
+        <item name="android:textColor">?attr/cmabAccent</item>
+        <item name="android:drawableTint">?attr/cmabAccent</item>
+    </style>
+
+</resources>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  深色主题（v1.10.0 双皮肤深色版）。
+
+  注意：这里必须写「完整」的定义 —— values 与 values-night 里的同名 style
+  是整体替换关系，只写差异项会把整套颜色映射丢掉。
+  MIUIX 深色继承 Theme.CopyMangaAdBlock（运行时会解析到本文件里的深色版），
+  再覆写自己的皮肤属性。
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.CopyMangaAdBlock" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/md_primary</item>
+        <item name="android:colorPrimaryDark">@color/md_primary_container</item>
+        <item name="android:colorAccent">@color/md_primary</item>
+
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="android:windowBackground">@color/md_background</item>
+        <item name="android:textColorPrimary">@color/md_on_background</item>
+        <item name="android:textColorSecondary">@color/md_on_surface_variant</item>
+        <item name="android:textColorHint">@color/md_outline</item>
+
+        <item name="android:alertDialogTheme">@style/Theme.CopyMangaAdBlock.Dialog</item>
+    </style>
+
+    <!-- ==================== 皮肤一：MD3E 深色 ==================== -->
+    <style name="Theme.CopyMangaAdBlock" parent="Base.Theme.CopyMangaAdBlock">
+        <!-- 深色主题下状态栏/导航栏图标改为浅色 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+
+        <item name="cmabPageBg">@color/md_background</item>
+        <item name="cmabDivider">@color/md_outline_variant</item>
+        <item name="cmabAccent">@color/md_primary</item>
+        <item name="cmabDotOn">@color/md_primary</item>
+        <item name="cmabDotOff">@color/md_outline</item>
+
+        <item name="cmabHeroBg">@drawable/bg_hero</item>
+        <item name="cmabHeroBadgeBg">@drawable/bg_icon_badge</item>
+        <item name="cmabHeroMarkTint">@color/md_primary</item>
+        <item name="cmabHeroTitleColor">#FFFFFFFF</item>
+        <item name="cmabHeroSubColor">#D6FFFFFF</item>
+        <item name="cmabHeroChipBg">#33FFFFFF</item>
+        <item name="cmabHeroChipFg">#FFFFFFFF</item>
+        <item name="cmabHeroWatermarkTint">#FFFFFFFF</item>
+        <item name="cmabHeroTitleSize">26sp</item>
+
+        <item name="cmabCardBg">@drawable/bg_card</item>
+        <item name="cmabChipBg">@drawable/bg_chip</item>
+        <item name="cmabRowOnBg">@drawable/bg_row_on</item>
+        <item name="cmabRowWarnBg">@drawable/bg_row_warn</item>
+        <item name="cmabButtonFilledBg">@drawable/bg_button_filled</item>
+        <item name="cmabButtonOutlinedBg">@drawable/bg_button_outlined</item>
+        <item name="cmabButtonTextBg">@drawable/bg_button_text</item>
+        <item name="cmabInputBg">@drawable/bg_input</item>
+        <item name="cmabSnackbarBg">@drawable/bg_snackbar</item>
+
+        <item name="cmabChipOnBg">@color/md_primary_container</item>
+        <item name="cmabChipOnFg">@color/md_on_primary_container</item>
+        <item name="cmabChipNeutralBg">@color/md_secondary_container</item>
+        <item name="cmabChipNeutralFg">@color/md_on_secondary_container</item>
+        <item name="cmabChipOffBg">@color/md_surface_container_highest</item>
+        <item name="cmabChipOffFg">@color/md_on_surface_variant</item>
+        <item name="cmabChipWarnBg">@color/md_error_container</item>
+        <item name="cmabChipWarnFg">@color/md_on_error_container</item>
+
+        <item name="cmabSwitchOnThumb">@color/md_primary</item>
+        <item name="cmabSwitchOnTrack">@color/md_primary_container</item>
+        <item name="cmabSwitchOffThumb">@color/md_outline</item>
+        <item name="cmabSwitchOffTrack">@color/md_surface_container_highest</item>
+    </style>
+
+    <!-- ==================== 皮肤二：MIUIX 深色 ==================== -->
+    <style name="Theme.CopyMangaAdBlock.MiuiX" parent="Theme.CopyMangaAdBlock">
+        <item name="android:colorBackground">@color/miuix_page_bg</item>
+        <item name="android:windowBackground">@color/miuix_page_bg</item>
+        <item name="android:colorPrimary">@color/miuix_accent</item>
+        <item name="android:colorAccent">@color/miuix_accent</item>
+        <item name="android:textColorHint">@color/miuix_on_surface_variant</item>
+
+        <item name="cmabPageBg">@color/miuix_page_bg</item>
+        <item name="cmabDivider">@color/miuix_divider</item>
+        <item name="cmabAccent">@color/miuix_accent</item>
+        <item name="cmabDotOn">@color/miuix_accent</item>
+        <item name="cmabDotOff">@color/miuix_dot_off</item>
+
+        <item name="cmabHeroBg">@drawable/bg_hero_miuix</item>
+        <item name="cmabHeroBadgeBg">@drawable/bg_icon_badge_miuix</item>
+        <item name="cmabHeroMarkTint">@color/miuix_accent</item>
+        <item name="cmabHeroTitleColor">@color/miuix_hero_title</item>
+        <item name="cmabHeroSubColor">@color/miuix_hero_sub</item>
+        <item name="cmabHeroChipBg">@color/miuix_hero_chip_bg</item>
+        <item name="cmabHeroChipFg">@color/miuix_hero_chip_fg</item>
+        <item name="cmabHeroWatermarkTint">@color/miuix_hero_watermark</item>
+        <item name="cmabHeroTitleSize">20sp</item>
+
+        <item name="cmabCardBg">@drawable/bg_card_miuix</item>
+        <item name="cmabChipBg">@drawable/bg_chip_miuix</item>
+        <item name="cmabRowOnBg">@drawable/bg_row_on_miuix</item>
+        <item name="cmabRowWarnBg">@drawable/bg_row_warn_miuix</item>
+        <item name="cmabButtonFilledBg">@drawable/bg_button_filled_miuix</item>
+        <item name="cmabButtonOutlinedBg">@drawable/bg_button_outlined_miuix</item>
+        <item name="cmabButtonTextBg">@drawable/bg_button_text_miuix</item>
+        <item name="cmabInputBg">@drawable/bg_input_miuix</item>
+        <item name="cmabSnackbarBg">@drawable/bg_snackbar_miuix</item>
+
+        <item name="cmabChipOnBg">@color/miuix_accent_container</item>
+        <item name="cmabChipOnFg">@color/miuix_on_accent_container</item>
+        <item name="cmabChipNeutralBg">@color/miuix_neutral_container</item>
+        <item name="cmabChipNeutralFg">@color/miuix_on_neutral_container</item>
+        <item name="cmabChipOffBg">@color/miuix_off_container</item>
+        <item name="cmabChipOffFg">@color/miuix_on_off_container</item>
+        <item name="cmabChipWarnBg">@color/md_error_container</item>
+        <item name="cmabChipWarnFg">@color/md_on_error_container</item>
+
+        <item name="cmabSwitchOnThumb">@color/miuix_switch_on_thumb</item>
+        <item name="cmabSwitchOnTrack">@color/miuix_switch_on_track</item>
+        <item name="cmabSwitchOffThumb">@color/miuix_switch_off_thumb</item>
+        <item name="cmabSwitchOffTrack">@color/miuix_switch_off_track</item>
+    </style>
+
+    <style name="Theme.CopyMangaAdBlock.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/md_primary</item>
+        <item name="android:textColorPrimary">@color/md_on_surface</item>
+        <item name="android:textColorSecondary">@color/md_on_surface_variant</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_window</item>
+        <item name="android:backgroundDimAmount">0.6</item>
+    </style>
+
+</resources>

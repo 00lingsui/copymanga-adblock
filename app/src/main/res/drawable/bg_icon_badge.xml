@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MD3E hero 图标徽章（v1.10.0）：白色**圆形**底承载品牌蓝图标前景。
+  Expressive 的头像/徽章用正圆；MIUIX 皮肤则用圆角方形（bg_icon_badge_miuix）。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#FFFFFF" />
+</shape>
